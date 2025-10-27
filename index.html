@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepanshi Goswami | Design Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            box-shadow: 0 4px 15px rgba(247, 37, 133, 0.3);
+        }
+
+        .btn-accent:hover {
+            background: #d0006f;
+            box-shadow: 0 6px 20px rgba(247, 37, 133, 0.4);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 10px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(247, 37, 133, 0.1) 100%);
+        }
+
+        .hero-content {
+            width: 60%;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 10%;
+            bottom: 0;
+            width: 35%;
+            height: 90%;
+            background: url('purple-golden-circuit-electronic-technology-background-material_1127-24706.jpg') center/cover no-repeat;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill {
+            background: var(--light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .skill:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Projects Section */
+        .projects {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .project-tag {
+            background: var(--light);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Microsoft Skills Section */
+        .microsoft-skills {
+            background: white;
+        }
+
+        .ms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .ms-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .ms-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .ms-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .ms-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .feature-list {
+            list-style-type: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Design Skills Section */
+        .design-skills {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .skill-category h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact h2::after {
+            background: white;
+        }
+
+        .contact p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero-image {
+                display: none;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Deepanshi<span> Goswami</span></a>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#microsoft">MS Office</a></li>
+                    <li><a href="#skills">Design Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Transforms the Complexity into Clarity Through Code & Design</h1>
+                <p>B.Tech Computer Science Student | Web Developing Enthusiast | Visual Design Enthusiast | Proficient in UI/UX Principles & MS Office Suite</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn">View My Work</a>
+                    <a href="#contact" class="btn btn-accent">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="me.jpeg" alt="Deepanshi Goswami">
+                </div>
+                <div class="about-text">
+                    <h3>Design-Focused Technologist</h3>
+                    <p>I'm a motivated Computer Science undergraduate with a strong foundation in programming and a keen interest in visual design and data presentation. My background gives me a unique advantage in understanding technical content while my passion for design helps me present it in an engaging, accessible manner.</p>
+                    <p>I specialize in creating visuals that don't just look good—they communicate effectively and drive understanding. I'm eager to apply my academic knowledge and project experience to create compelling visual content and support design teams.</p>
+                    <div class="skills">
+                        <div class="skill">Microsoft PowerPoint</div>
+                        <div class="skill">Microsoft Word</div>
+                        <div class="skill">Microsoft Visio</div>
+                        <div class="skill">HTML/CSS</div>
+                        <div class="skill">UI/UX Principles</div>
+                        <div class="skill">Data Visualization</div>
+                        <div class="skill">Visual Storytelling</div>
+                        <div class="skill">Design Thinking</div>
+                        <div class="skill">Information Design</div>
+                        <div class="skill">Dashboard Design</div>
+                        <div class="skill">Color Theory</div>
+                        <div class="skill">Typography</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Memory Management Simulator">
+                    </div>
+                    <div class="project-content">
+                        <h3>Memory Management Simulator</h3>
+                        <p>An interactive visualization tool that demonstrates memory allocation algorithms with an intuitive UI and color-coded memory blocks.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">UI Design</div>
+                            <div class="project-tag">Data Visualization</div>
+                            <div class="project-tag">JavaScript</div>
+                            <div class="project-tag">Bootstrap</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1039&q=80" alt="Lexical & Syntax Analyzer">
+                    </div>
+                    <div class="project-content">
+                        <h3>Lexical & Syntax Analyzer</h3>
+                        <p>A web-based tool with real-time token visualization and clean error reporting, making programming concepts accessible through visual design.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">Information Design</div>
+                            <div class="project-tag">Chart.js</div>
+                            <div class="project-tag">JavaScript</div>
+                            <div class="project-tag">Visual Feedback</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="URL Shortener with Analytics">
+                    </div>
+                    <div class="project-content">
+                        <h3>URL Shortener with Analytics</h3>
+                        <p>A full-stack web application featuring a clean analytics dashboard and responsive design for effective data presentation.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">Dashboard Design</div>
+                            <div class="project-tag">Responsive Layout</div>
+                            <div class="project-tag">Node.js</div>
+                            <div class="project-tag">MongoDB</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=815&q=80" alt="Business Presentation Redesign">
+                    </div>
+                    <div class="project-content">
+                        <h3>Business Presentation Redesign</h3>
+                        <p>Transformed a text-heavy corporate presentation into a visually engaging deck using advanced PowerPoint features and data visualization techniques.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">PowerPoint</div>
+                            <div class="project-tag">Data Visualization</div>
+                            <div class="project-tag">Visual Storytelling</div>
+                            <div class="project-tag">Corporate Design</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Process Flow Documentation">
+                    </div>
+                    <div class="project-content">
+                        <h3>Responsive AI Chatbot</h3>
+                        <p>Built a real-time chatbot with intelligent conversation flow and secure credential handling.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">Python</div>
+                            <div class="project-tag">LangChain and LangGraph</div>
+                            <div class="project-tag">Groq</div>
+                            <div class="project-tag">Pydantic</div>
+                            <div class="project-tag">Dotenv</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1036&q=80" alt="Annual Report Design">
+                    </div>
+                    <div class="project-content">
+                        <h3>Breast Cancer Detection System</h3>
+                        <p>ML tool predicting tumor types using pre-trained models and validated medical forms.</p>
+                        <div class="project-tags">
+                            <div class="project-tag">Python</div>
+                            <div class="project-tag">Streamlit</div>
+                            <div class="project-tag">Scikit-Learn</div>
+                            <div class="project-tag">Juypter Notebook</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!--
+  
+    <section class="microsoft-skills" id="microsoft">
+        <div class="container">
+            <h2>Microsoft Office Expertise</h2>
+            <div class="ms-grid">
+                <div class="ms-card">
+                    <div class="ms-icon">
+                        <i class="fab fa-microsoft"></i>
+                    </div>
+                    <h3>Microsoft PowerPoint</h3>
+                    <ul class="feature-list">
+                        <li>Advanced slide design and layout</li>
+                        <li>Master Slide customization</li>
+                        <li>Animation and transition effects</li>
+                        <li>Data visualization with charts/graphs</li>
+                        <li>Template creation and branding</li>
+                        <li>Interactive presentation design</li>
+                        <li>Collaboration and review features</li>
+                    </ul>
+                </div>
+                <div class="ms-card">
+                    <div class="ms-icon">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <h3>Microsoft Word</h3>
+                    <ul class="feature-list">
+                        <li>Advanced document formatting</li>
+                        <li>Style guide implementation</li>
+                        <li>Table of contents and indexing</li>
+                        <li>Mail merge and automation</li>
+                        <li>Collaboration and track changes</li>
+                        <li>Report and proposal design</li>
+                        <li>Template creation</li>
+                    </ul>
+                </div>
+                <div class="ms-card">
+                    <div class="ms-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Microsoft Visio</h3>
+                    <ul class="feature-list">
+                        <li>Process flow diagram creation</li>
+                        <li>Organizational chart design</li>
+                        <li>Network diagramming</li>
+                        <li>Floor plan and space planning</li>
+                        <li>Swimlane diagrams</li>
+                        <li>Data-linked diagrams</li>
+                        <li>Custom stencil creation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+-->
+    <!-- Design Skills Section -->
+    <section class="design-skills" id="skills">
+        <div class="container">
+            <h2>Design Skills & Principles</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>UI/UX Principles</h3>
+                    <p>Understanding of user-centered design, information architecture, interaction design, and usability principles to create intuitive and effective user interfaces.</p>
+                    <ul class="feature-list">
+                        <li>User research and persona development</li>
+                        <li>Wireframing and prototyping</li>
+                        <li>Usability testing methodologies</li>
+                        <li>Accessibility standards (WCAG)</li>
+                        <li>Mobile-first responsive design</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Data Visualization</h3>
+                    <p>Transforming complex data into clear, compelling visual stories through appropriate chart selection, color usage, and information hierarchy.</p>
+                    <ul class="feature-list">
+                        <li>Chart and graph selection</li>
+                        <li>Information hierarchy design</li>
+                        <li>Dashboard creation</li>
+                        <li>Interactive data presentation</li>
+                        <li>Statistical representation</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Visual Storytelling</h3>
+                    <p>Crafting narratives through visual elements to engage audiences, convey messages effectively, and make information memorable and impactful.</p>
+                    <ul class="feature-list">
+                        <li>Narrative structure development</li>
+                        <li>Visual metaphor creation</li>
+                        <li>Emotional engagement techniques</li>
+                        <li>Information sequencing</li>
+                        <li>Audience adaptation</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Design Thinking</h3>
+                    <p>Applying human-centered problem-solving approaches through empathy, ideation, prototyping, and testing to create innovative solutions.</p>
+                    <ul class="feature-list">
+                        <li>Empathy and user research</li>
+                        <li>Problem definition and framing</li>
+                        <li>Ideation and brainstorming</li>
+                        <li>Prototyping and iteration</li>
+                        <li>Testing and implementation</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Visual Design Fundamentals</h3>
+                    <p>Mastery of core design principles including layout, typography, color theory, and composition to create visually appealing and effective designs.</p>
+                    <ul class="feature-list">
+                        <li>Layout and composition</li>
+                        <li>Color theory and psychology</li>
+                        <li>Typography and hierarchy</li>
+                        <li>Balance and proportion</li>
+                        <li>Contrast and emphasis</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>HTML/CSS Development</h3>
+                    <p>Creating responsive, accessible web interfaces with clean code, modern layout techniques, and cross-browser compatibility.</p>
+                    <ul class="feature-list">
+                        <li>Semantic HTML structure</li>
+                        <li>CSS Grid and Flexbox</li>
+                        <li>Responsive design principles</li>
+                        <li>Cross-browser compatibility</li>
+                        <li>Performance optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p>I'm excited about the opportunity to bring my design skills and technical background to the Working team. Let's connect!</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>gunugoswami26@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+91-8218931511</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Dehradun, Uttarakhand, India</span>
+                </div>
+            </div>
+            <a href="mailto:gunugoswami26@gmail.com" class="btn btn-accent">Send Message</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                 <div class="social-links">
+                <a href="https://www.linkedin.com/in/deepanshi-goswami-35994724a" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/DeepanshiGoswami" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2025 Deepanshi Goswami. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
